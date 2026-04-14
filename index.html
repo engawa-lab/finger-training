@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <!-- iPhoneでのPWA（フルスクリーン）対応 -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="指トレ">
+    <title>指のトレーニングアプリ</title>
+    <link rel="stylesheet" href="./style.css">
+    
+    <!-- PWA用のマニフェストファイルとアイコン -->
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/svg+xml" href="./icon.svg">
+    <link rel="apple-touch-icon" href="./icon.svg">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Finger Training</h1>
+        </header>
+
+        <main>
+            <!-- ターゲットの円 -->
+            <div class="circles-container">
+                <!-- 左から4, 3, 2, 1 -->
+                <div class="circle" id="circle-0"><span>4</span></div>
+                <div class="circle" id="circle-1"><span>3</span></div>
+                <div class="circle" id="circle-2"><span>2</span></div>
+                <div class="circle" id="circle-3"><span>1</span></div>
+            </div>
+
+            <!-- コントロールパネル -->
+            <div class="controls-container glass-panel">
+                <div class="control-group">
+                    <label for="bpm-slider">BPM: <span id="bpm-display">60</span></label>
+                    <input type="range" id="bpm-slider" class="styled-slider" min="40" max="120" value="60">
+                </div>
+
+                <div class="control-group">
+                    <label>パターン設定</label>
+                    <div class="toggle-group">
+                        <label class="toggle-label">
+                            <input type="radio" name="mode" value="random" checked>
+                            <span class="toggle-button">全ランダム</span>
+                        </label>
+                        <label class="toggle-label">
+                            <input type="radio" name="mode" value="weighted">
+                            <span class="toggle-button">4と3多め</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>サウンド</label>
+                    <div class="toggle-group">
+                        <label class="toggle-label">
+                            <input type="radio" name="sound" value="on" checked>
+                            <span class="toggle-button">ON</span>
+                        </label>
+                        <label class="toggle-label">
+                            <input type="radio" name="sound" value="off">
+                            <span class="toggle-button">OFF</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button id="start-btn" class="primary-btn">START</button>
+            </div>
+        </main>
+    </div>
+    <script src="./app.js"></script>
+    
+    <!-- Service Workerの登録（オフライン対応用） -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js')
+            .then(registration => {
+              console.log('ServiceWorker registration successful');
+            })
+            .catch(err => {
+              console.log('ServiceWorker registration failed: ', err);
+            });
+        });
+      }
+    </script>
+</body>
+</html>
